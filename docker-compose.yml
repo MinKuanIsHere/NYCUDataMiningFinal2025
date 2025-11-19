@@ -1,0 +1,26 @@
+services:
+  knowledge-tracing:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: knowledge_tracing_dm:latest
+    container_name: knowledge_tracing_container
+    working_dir: /workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["2"]
+              capabilities: ["gpu"]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=2
+      - HF_HOME=/root/.cache/huggingface
+      - HF_HUB_ENABLE_HF_TRANSFER=1
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+    volumes:
+      - ./:/workspace
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    command: ["/bin/bash"]
+    tty: true
+    stdin_open: true

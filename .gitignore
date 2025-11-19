@@ -1,0 +1,70 @@
+# Project-specific files to ignore
+114-1 DM Final Project.pdf
+114-1 DM Final Project.pptx
+
+# Submission files (generated outputs)
+submissions/
+# Keep data/ directory CSV files (they are part of the dataset)
+# But ignore generated submission CSVs in submissions/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment variables
+.env
+.env.local
+
+# Model files and checkpoints (if any)
+*.pkl
+*.h5
+*.pt
+*.pth
+models/
+checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Docker volumes and temporary files
+.dockerignore
+
+# HuggingFace cache (optional - uncomment if you don't want to track)
+# .cache/
+# huggingface/
+
+# Data files (uncomment if you don't want to track data)
+# data/*.csv
+# data/*.json
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# OS files
+Thumbs.db
+.DS_Store
+
